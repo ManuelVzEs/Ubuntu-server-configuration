@@ -224,13 +224,13 @@ Si todo fue configurado correctamente, deberías ver la sesión del servidor cor
 1. Clona el repositorio:
 
 ```bash
-   git clone https://github.com/ManuelVzEs/Ubuntu_server_configuration.git
+   git clone https://github.com/ManuelVzEs/Ubuntu-server-configuration.git
 ```
 
 2. Ingresa a la carpeta del proyecto:
 
 ```bash
-   cd Ubuntu_server_configuration
+   cd Ubuntu-server-configuration
 ```
 
 3. Otorga permisos de ejecución al script:
