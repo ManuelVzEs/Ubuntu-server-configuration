@@ -58,11 +58,11 @@ Antes de comenzar, asegúrate de contar con lo siguiente:
 
 Dentro de VirtualBox, ingresa a la opción **Nueva**.
 
-![alt text](/img/image3.png)
+![alt text](img/image3.png)
 
 Al ingresar, aparecerá una ventana similar a la siguiente:
 
-![alt text](/img/image1.png)
+![alt text](img/image1.png)
 
 En esta ventana debes configurar:
 
@@ -80,7 +80,7 @@ Selecciona la casilla **Proceed with unattended installation**.
 
 En la misma ventana, dentro del campo **Username**, se recomienda agregar un usuario:
 
-![alt text](/img/image2.png)
+![alt text](img/image2.png)
 
 ### 3. Hardware virtual (memoria y CPU)
 
@@ -89,13 +89,13 @@ En la sección **Specify Virtual Hardware**:
 - **Base memory:** lo más recomendable es no sobrepasar la línea roja indicada por VirtualBox. Este valor puede calcularse según tus necesidades y el propósito de la VM.
 - **Number of CPUs:** se recomienda usar 6, o bien no sobrepasar la línea roja.
 
-![alt text](/img/image4.png)
+![alt text](img/image4.png)
 
 ### 4. Disco duro virtual
 
 En **Virtual Hard Disk**, lo más recomendable es dejar el valor predeterminado, aunque esto dependerá de la capacidad de almacenamiento que quieras otorgarle a la máquina.
 
-![alt text](/img/image5.png)
+![alt text](img/image5.png)
 
 Al finalizar esta sección, haz clic en **Siguiente**.
 
@@ -103,7 +103,7 @@ Al finalizar esta sección, haz clic en **Siguiente**.
 
 Con la máquina virtual creada, haz clic derecho sobre ella en el panel izquierdo para desplegar el menú de opciones:
 
-![alt text](/img/image6.png)
+![alt text](img/image6.png)
 
 Selecciona **Configuración**.
 
@@ -114,13 +114,13 @@ Dirígete a la sección **Pantalla** y configura:
 - **Graphics Controller:** `VBoxSVGA`
 - **3D Acceleration:** si la casilla se selecciona automáticamente, déjala activada.
 
-![alt text](/img/image7.png)
+![alt text](img/image7.png)
 
 #### Sistema — Procesador
 
 En el panel izquierdo, dirígete a **Sistema > Procesador**. En la barra de **Processing Cap**, se recomienda reducirla al 25%.
 
-![alt text](/img/image8.png)
+![alt text](img/image8.png)
 
 #### Red
 
@@ -129,7 +129,7 @@ En el panel izquierdo, dirígete a **Red**, dentro del **Adaptador 1**, en la pe
 > **Importante**
 > Esta opción es necesaria para poder comunicarnos con el servidor desde una terminal externa (Ubuntu, WSL o PowerShell) en otra máquina de la misma red.
 
-![alt text](/img/image9.png)
+![alt text](img/image9.png)
 
 Al finalizar, haz clic en **Aceptar** y enciende la máquina virtual.
 
@@ -137,7 +137,7 @@ Al finalizar, haz clic en **Aceptar** y enciende la máquina virtual.
 
 Si se siguieron correctamente los pasos anteriores, el servidor debería iniciar de la siguiente manera:
 
-![alt text](/img/image10.png)
+![alt text](img/image10.png)
 
 Ingresa el usuario y la contraseña configurados en el paso [2](#2-configuración-del-usuario).
 
