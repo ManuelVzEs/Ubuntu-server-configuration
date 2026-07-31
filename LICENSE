@@ -1,0 +1,10 @@
+
+## Consejos adicionales
+
+1. **Prueba el script** en una máquina virtual antes de usarlo en producción
+2. **Documenta** qué hace cada paso en el README
+3. **Agrega verificaciones** de sistema operativo (ya las incluí)
+4. **Maneja errores** correctamente (ya usé `set -e`)
+5. **Crea backups** antes de configurar servidores existentes
+
+¿Quieres que ajuste algo del script o que agregue más funcionalidades? 🚀
