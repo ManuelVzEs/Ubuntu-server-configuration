@@ -1,14 +1,14 @@
 #!/bin/bash
 # ==================================================
-# 🐧 Configuración Automatizada de Servidor Ubuntu
-#    Versión: 1.0
+#  Configuracion Automatizada de Servidor Ubuntu
+#    Version: 1.0
 #    Modo: Interactivo
 # ==================================================
 
-set -e  # Detener el script si hay algún error
+set -e  # Detener el script si hay algun error
 
 # =============================================
-# CONFIGURACIÓN DE COLORES PARA OUTPUT
+# CONFIGURACION DE COLORES PARA OUTPUT
 # =============================================
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -23,34 +23,34 @@ BOLD='\033[1m'
 # FUNCIONES DE UTILIDAD
 # =============================================
 
-# Función para mostrar mensajes con formato
+# Funcion para mostrar mensajes con formato
 print_header() {
-    echo -e "\n${BOLD}${BLUE}═══════════════════════════════════════════════════════${NC}"
+    echo -e "\n${BOLD}${BLUE}=======================================================${NC}"
     echo -e "${BOLD}${CYAN}  $1${NC}"
-    echo -e "${BOLD}${BLUE}═══════════════════════════════════════════════════════${NC}\n"
+    echo -e "${BOLD}${BLUE}=======================================================${NC}\n"
 }
 
 print_success() {
-    echo -e "${GREEN}✅ $1${NC}"
+    echo -e "${GREEN} $1${NC}"
 }
 
 print_error() {
-    echo -e "${RED}❌ $1${NC}"
+    echo -e "${RED} $1${NC}"
 }
 
 print_warning() {
-    echo -e "${YELLOW}⚠️  $1${NC}"
+    echo -e "${YELLOW}  $1${NC}"
 }
 
 print_info() {
-    echo -e "${CYAN}ℹ️  $1${NC}"
+    echo -e "${CYAN}i  $1${NC}"
 }
 
 print_step() {
-    echo -e "${MAGENTA}➜ $1${NC}"
+    echo -e "${MAGENTA} $1${NC}"
 }
 
-# Función para validar que no esté vacío
+# Funcion para validar que no este vacio
 validate_not_empty() {
     if [ -z "$1" ]; then
         return 1
@@ -59,7 +59,7 @@ validate_not_empty() {
     fi
 }
 
-# Función para validar email
+# Funcion para validar email
 validate_email() {
     if [[ "$1" =~ ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]]; then
         return 0
@@ -68,7 +68,7 @@ validate_email() {
     fi
 }
 
-# Función para validar contraseña (mínimo 8 caracteres)
+# Funcion para validar contrasena (minimo 8 caracteres)
 validate_password() {
     if [ ${#1} -lt 8 ]; then
         return 1
@@ -77,7 +77,7 @@ validate_password() {
     fi
 }
 
-# Función para validar puerto SSH (entre 1 y 65535)
+# Funcion para validar puerto SSH (entre 1 y 65535)
 validate_port() {
     if [[ "$1" =~ ^[0-9]+$ ]] && [ "$1" -ge 1 ] && [ "$1" -le 65535 ]; then
         return 0
@@ -94,23 +94,18 @@ clear
 
 # Banner de bienvenida
 echo -e "${BOLD}${GREEN}"
-echo "  ██╗   ██╗██████╗ ██╗   ██╗███╗   ██╗████████╗"
-echo "  ██║   ██║██╔══██╗██║   ██║████╗  ██║╚══██╔══╝"
-echo "  ██║   ██║██████╔╝██║   ██║██╔██╗ ██║   ██║   "
-echo "  ██║   ██║██╔══██╗██║   ██║██║╚██╗██║   ██║   "
-echo "  ╚██████╔╝██████╔╝╚██████╔╝██║ ╚████║   ██║   "
-echo "   ╚═════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝   ╚═╝   "
+echo "  UBUNTU SERVER CONFIGURATION"
 echo -e "${NC}"
-echo -e "${BOLD}${CYAN}  Configuración Automatizada de Servidor Ubuntu${NC}"
+echo -e "${BOLD}${CYAN}  Configuracion Automatizada de Servidor Ubuntu${NC}"
 echo -e "${BOLD}${YELLOW}  ================================================${NC}\n"
 
-print_info "Este script te guiará paso a paso para configurar tu servidor Ubuntu."
-print_warning "Necesitarás permisos de sudo para ejecutar este script."
+print_info "Este script te guiara paso a paso para configurar tu servidor Ubuntu."
+print_warning "Necesitaras permisos de sudo para ejecutar este script."
 echo ""
 
-# Verificar que se está ejecutando en Ubuntu
+# Verificar que se esta ejecutando en Ubuntu
 if ! grep -q "Ubuntu" /etc/os-release; then
-    print_error "Este script está diseñado para Ubuntu. No se ejecutará en otros sistemas."
+    print_error "Este script esta disenado para Ubuntu. No se ejecutara en otros sistemas."
     exit 1
 fi
 
@@ -118,20 +113,20 @@ print_success "Sistema Ubuntu detectado correctamente."
 echo ""
 
 # =============================================
-# PASO 1: CONFIGURACIÓN DE USUARIO
+# PASO 1: CONFIGURACION DE USUARIO
 # =============================================
-print_header "👤 CONFIGURACIÓN DE USUARIO"
+print_header " CONFIGURACION DE USUARIO"
 
 # Solicitar nombre de usuario
 while true; do
-    echo -e "${BOLD}${CYAN}¿Qué nombre de usuario deseas crear?${NC}"
+    echo -e "${BOLD}${CYAN}Que nombre de usuario deseas crear?${NC}"
     read -p "  Nombre de usuario: " USERNAME
     
     if validate_not_empty "$USERNAME"; then
         # Verificar si el usuario ya existe
         if id "$USERNAME" &>/dev/null; then
             print_warning "El usuario '$USERNAME' ya existe en el sistema."
-            read -p "  ¿Deseas usar este usuario existente? (s/n): " USE_EXISTING
+            read -p "  Deseas usar este usuario existente? (s/n): " USE_EXISTING
             if [[ "$USE_EXISTING" =~ ^[Ss]$ ]]; then
                 print_success "Usando usuario existente: $USERNAME"
                 USER_EXISTS=true
@@ -141,31 +136,31 @@ while true; do
                 continue
             fi
         else
-            print_success "Nombre de usuario válido: $USERNAME"
+            print_success "Nombre de usuario valido: $USERNAME"
             USER_EXISTS=false
             break
         fi
     else
-        print_error "El nombre de usuario no puede estar vacío."
+        print_error "El nombre de usuario no puede estar vacio."
     fi
 done
 echo ""
 
-# Solicitar contraseña (solo si el usuario no existe)
+# Solicitar contrasena (solo si el usuario no existe)
 if [ "$USER_EXISTS" = false ]; then
     while true; do
-        echo -e "${BOLD}${CYAN}Ingresa la contraseña para el usuario '$USERNAME'${NC}"
-        read -sp "  Contraseña (mínimo 8 caracteres): " PASSWORD
+        echo -e "${BOLD}${CYAN}Ingresa la contrasena para el usuario '$USERNAME'${NC}"
+        read -sp "  Contrasena (minimo 8 caracteres): " PASSWORD
         echo ""
-        read -sp "  Confirmar contraseña: " PASSWORD_CONFIRM
+        read -sp "  Confirmar contrasena: " PASSWORD_CONFIRM
         echo ""
         
         if ! validate_password "$PASSWORD"; then
-            print_error "La contraseña debe tener al menos 8 caracteres."
+            print_error "La contrasena debe tener al menos 8 caracteres."
         elif [ "$PASSWORD" != "$PASSWORD_CONFIRM" ]; then
-            print_error "Las contraseñas no coinciden."
+            print_error "Las contrasenas no coinciden."
         else
-            print_success "Contraseña válida."
+            print_success "Contrasena valida."
             break
         fi
     done
@@ -178,60 +173,60 @@ while true; do
     read -p "  Email: " EMAIL
     
     if validate_email "$EMAIL"; then
-        print_success "Email válido: $EMAIL"
+        print_success "Email valido: $EMAIL"
         break
     else
-        print_error "Email inválido. Por favor, ingresa un email con formato válido."
+        print_error "Email invalido. Por favor, ingresa un email con formato valido."
     fi
 done
 echo ""
 
 # =============================================
-# PASO 2: CONFIGURACIÓN DE SSH
+# PASO 2: CONFIGURACION DE SSH
 # =============================================
-print_header "🔐 CONFIGURACIÓN DE SSH"
+print_header " CONFIGURACION DE SSH"
 
 # Solicitar puerto SSH
 while true; do
-    echo -e "${BOLD}${CYAN}¿Qué puerto deseas usar para SSH?${NC}"
-    echo "  (Recomendado: 22, 2222, o un número > 1024)"
+    echo -e "${BOLD}${CYAN}Que puerto deseas usar para SSH?${NC}"
+    echo "  (Recomendado: 22, 2222, o un numero > 1024)"
     read -p "  Puerto SSH: " SSH_PORT
     
     if validate_port "$SSH_PORT"; then
-        print_success "Puerto válido: $SSH_PORT"
+        print_success "Puerto valido: $SSH_PORT"
         break
     else
-        print_error "Puerto inválido. Debe ser un número entre 1 y 65535."
+        print_error "Puerto invalido. Debe ser un numero entre 1 y 65535."
     fi
 done
 echo ""
 
-# Preguntar si desea deshabilitar login por contraseña
-echo -e "${BOLD}${CYAN}¿Deseas deshabilitar el login por contraseña y usar solo llaves SSH?${NC}"
-echo "  (Recomendado para seguridad, pero necesitas tener tu llave pública)"
-read -p "  Deshabilitar login por contraseña? (s/n): " DISABLE_PASSWORD_AUTH
+# Preguntar si desea deshabilitar login por contrasena
+echo -e "${BOLD}${CYAN}Deseas deshabilitar el login por contrasena y usar solo llaves SSH?${NC}"
+echo "  (Recomendado para seguridad, pero necesitas tener tu llave publica)"
+read -p "  Deshabilitar login por contrasena? (s/n): " DISABLE_PASSWORD_AUTH
 if [[ "$DISABLE_PASSWORD_AUTH" =~ ^[Ss]$ ]]; then
     DISABLE_PASSWORD_AUTH=true
-    print_info "Login por contraseña será deshabilitado."
+    print_info "Login por contrasena sera deshabilitado."
     
-    # Preguntar por la llave pública
-    echo -e "${BOLD}${CYAN}¿Deseas agregar una llave SSH pública ahora?${NC}"
-    read -p "  Agregar llave pública? (s/n): " ADD_SSH_KEY
+    # Preguntar por la llave publica
+    echo -e "${BOLD}${CYAN}Deseas agregar una llave SSH publica ahora?${NC}"
+    read -p "  Agregar llave publica? (s/n): " ADD_SSH_KEY
     if [[ "$ADD_SSH_KEY" =~ ^[Ss]$ ]]; then
-        read -p "  Pega tu llave pública (comienza con ssh-rsa o similar): " SSH_PUBLIC_KEY
+        read -p "  Pega tu llave publica (comienza con ssh-rsa o similar): " SSH_PUBLIC_KEY
     fi
 else
     DISABLE_PASSWORD_AUTH=false
-    print_info "Login por contraseña permanecerá habilitado."
+    print_info "Login por contrasena permanecera habilitado."
 fi
 echo ""
 
 # =============================================
-# PASO 3: CONFIGURACIÓN DE FIREWALL
+# PASO 3: CONFIGURACION DE FIREWALL
 # =============================================
-print_header "🛡️  CONFIGURACIÓN DE FIREWALL (UFW)"
+print_header "  CONFIGURACION DE FIREWALL (UFW)"
 
-echo -e "${BOLD}${CYAN}¿Qué puertos deseas abrir en el firewall?${NC}"
+echo -e "${BOLD}${CYAN}Que puertos deseas abrir en el firewall?${NC}"
 echo "  Puertos comunes:"
 echo "    - 80 (HTTP)"
 echo "    - 443 (HTTPS)"
@@ -243,7 +238,7 @@ PORTS_TO_OPEN=("$SSH_PORT")
 
 # Preguntar por puertos adicionales
 while true; do
-    read -p "  ¿Agregar otro puerto? (ej: 80, 443, 3306) o 'n' para continuar: " EXTRA_PORT
+    read -p "  Agregar otro puerto? (ej: 80, 443, 3306) o 'n' para continuar: " EXTRA_PORT
     
     if [[ "$EXTRA_PORT" =~ ^[Nn]$ ]]; then
         break
@@ -251,19 +246,19 @@ while true; do
         PORTS_TO_OPEN+=("$EXTRA_PORT")
         print_success "Puerto $EXTRA_PORT agregado."
     else
-        print_error "Puerto inválido. Debe ser un número entre 1 y 65535."
+        print_error "Puerto invalido. Debe ser un numero entre 1 y 65535."
     fi
 done
 
 # Mostrar resumen de puertos
 echo ""
-print_info "Puertos que se abrirán: ${PORTS_TO_OPEN[*]}"
+print_info "Puertos que se abriran: ${PORTS_TO_OPEN[*]}"
 echo ""
 
 # =============================================
 # PASO 4: PAQUETES Y SERVICIOS
 # =============================================
-print_header "📦 PAQUETES Y SERVICIOS"
+print_header " PAQUETES Y SERVICIOS"
 
 echo -e "${BOLD}${CYAN}Selecciona los paquetes que deseas instalar:${NC}"
 echo ""
@@ -276,7 +271,7 @@ PACKAGES["postgresql"]="PostgreSQL (Base de Datos)"
 PACKAGES["docker.io"]="Docker (Contenedores)"
 PACKAGES["nodejs"]="Node.js (JavaScript Runtime)"
 PACKAGES["python3-pip"]="Python3 PIP (Gestor de paquetes Python)"
-PACKAGES["fail2ban"]="Fail2ban (Protección contra ataques)"
+PACKAGES["fail2ban"]="Fail2ban (Proteccion contra ataques)"
 PACKAGES["certbot"]="Certbot (SSL/TLS Let's Encrypt)"
 
 # Mostrar paquetes y preguntar
@@ -285,62 +280,62 @@ for pkg in "${!PACKAGES[@]}"; do
     read -p "  Instalar ${PACKAGES[$pkg]}? (s/n): " INSTALL_$pkg
     if [[ "$(eval echo \$INSTALL_$pkg)" =~ ^[Ss]$ ]]; then
         SELECTED_PACKAGES+=("$pkg")
-        print_success "Se instalará: ${PACKAGES[$pkg]}"
+        print_success "Se instalara: ${PACKAGES[$pkg]}"
     fi
 done
 echo ""
 
 # =============================================
-# PASO 5: CONFIGURACIÓN DE SWAP
+# PASO 5: CONFIGURACION DE SWAP
 # =============================================
-print_header "💾 CONFIGURACIÓN DE MEMORIA SWAP"
+print_header " CONFIGURACION DE MEMORIA SWAP"
 
-echo -e "${BOLD}${CYAN}¿Deseas configurar memoria swap?${NC}"
+echo -e "${BOLD}${CYAN}Deseas configurar memoria swap?${NC}"
 echo "  (Recomendado: 2GB para servidores con menos de 4GB RAM)"
 read -p "  Configurar swap? (s/n): " CONFIGURE_SWAP
 
 if [[ "$CONFIGURE_SWAP" =~ ^[Ss]$ ]]; then
     while true; do
-        read -p "  Tamaño de swap en GB (ej: 2, 4, 8): " SWAP_SIZE
+        read -p "  Tamano de swap en GB (ej: 2, 4, 8): " SWAP_SIZE
         if [[ "$SWAP_SIZE" =~ ^[0-9]+$ ]] && [ "$SWAP_SIZE" -gt 0 ]; then
-            print_success "Se configurará $SWAP_SIZE GB de swap"
+            print_success "Se configurara $SWAP_SIZE GB de swap"
             break
         else
-            print_error "Debes ingresar un número entero positivo."
+            print_error "Debes ingresar un numero entero positivo."
         fi
     done
 fi
 echo ""
 
 # =============================================
-# RESUMEN DE CONFIGURACIÓN
+# RESUMEN DE CONFIGURACION
 # =============================================
-print_header "📋 RESUMEN DE CONFIGURACIÓN"
+print_header " RESUMEN DE CONFIGURACION"
 
-echo -e "${BOLD}${GREEN}Revisa la configuración antes de continuar:${NC}"
+echo -e "${BOLD}${GREEN}Revisa la configuracion antes de continuar:${NC}"
 echo ""
-echo -e "  ${CYAN}👤 Usuario:${NC} $USERNAME"
+echo -e "  ${CYAN} Usuario:${NC} $USERNAME"
 if [ "$USER_EXISTS" = false ]; then
-    echo -e "  ${CYAN}🔒 Contraseña:${NC} ********"
+    echo -e "  ${CYAN} Contrasena:${NC} ********"
 fi
-echo -e "  ${CYAN}📧 Email:${NC} $EMAIL"
-echo -e "  ${CYAN}🔐 Puerto SSH:${NC} $SSH_PORT"
-echo -e "  ${CYAN}🔑 Login por contraseña SSH:${NC} $([ "$DISABLE_PASSWORD_AUTH" = true ] && echo "Deshabilitado" || echo "Habilitado")"
-echo -e "  ${CYAN}🛡️  Puertos abiertos:${NC} ${PORTS_TO_OPEN[*]}"
-echo -e "  ${CYAN}📦 Paquetes a instalar:${NC} ${SELECTED_PACKAGES[*]:-Ninguno}"
-[ -n "$SWAP_SIZE" ] && echo -e "  ${CYAN}💾 Swap:${NC} $SWAP_SIZE GB"
+echo -e "  ${CYAN} Email:${NC} $EMAIL"
+echo -e "  ${CYAN} Puerto SSH:${NC} $SSH_PORT"
+echo -e "  ${CYAN} Login por contrasena SSH:${NC} $([ "$DISABLE_PASSWORD_AUTH" = true ] && echo "Deshabilitado" || echo "Habilitado")"
+echo -e "  ${CYAN}  Puertos abiertos:${NC} ${PORTS_TO_OPEN[*]}"
+echo -e "  ${CYAN} Paquetes a instalar:${NC} ${SELECTED_PACKAGES[*]:-Ninguno}"
+[ -n "$SWAP_SIZE" ] && echo -e "  ${CYAN} Swap:${NC} $SWAP_SIZE GB"
 echo ""
 
-read -p "  ¿Continuar con la configuración? (s/n): " CONFIRM
+read -p "  Continuar con la configuracion? (s/n): " CONFIRM
 if ! [[ "$CONFIRM" =~ ^[Ss]$ ]]; then
-    print_info "Configuración cancelada."
+    print_info "Configuracion cancelada."
     exit 0
 fi
 
 # =============================================
-# EJECUCIÓN DE LA CONFIGURACIÓN
+# EJECUCION DE LA CONFIGURACION
 # =============================================
-print_header "🚀 APLICANDO CONFIGURACIÓN"
+print_header " APLICANDO CONFIGURACION"
 
 # --- 1. Actualizar sistema ---
 print_step "Actualizando repositorios y paquetes..."
@@ -362,12 +357,12 @@ sudo mkdir -p /home/$USERNAME/.ssh
 sudo chmod 700 /home/$USERNAME/.ssh
 sudo chown $USERNAME:$USERNAME /home/$USERNAME/.ssh
 
-# Agregar llave pública si se proporcionó
+# Agregar llave publica si se proporciono
 if [ -n "$SSH_PUBLIC_KEY" ]; then
     echo "$SSH_PUBLIC_KEY" | sudo tee /home/$USERNAME/.ssh/authorized_keys > /dev/null
     sudo chmod 600 /home/$USERNAME/.ssh/authorized_keys
     sudo chown $USERNAME:$USERNAME /home/$USERNAME/.ssh/authorized_keys
-    print_success "Llave SSH pública agregada"
+    print_success "Llave SSH publica agregada"
 fi
 
 # --- 4. Configurar SSH ---
@@ -380,7 +375,7 @@ if ! grep -q "^Port $SSH_PORT" $SSHD_CONFIG; then
     echo "Port $SSH_PORT" | sudo tee -a $SSHD_CONFIG
 fi
 
-# Deshabilitar login por contraseña si se solicitó
+# Deshabilitar login por contrasena si se solicito
 if [ "$DISABLE_PASSWORD_AUTH" = true ]; then
     sudo sed -i "s/^#PasswordAuthentication yes/PasswordAuthentication no/" $SSHD_CONFIG
     echo "PasswordAuthentication no" | sudo tee -a $SSHD_CONFIG
@@ -404,7 +399,7 @@ for port in "${PORTS_TO_OPEN[@]}"; do
     print_info "Puerto $port/tcp abierto"
 done
 
-# Habilitar firewall (esperando confirmación automática)
+# Habilitar firewall (esperando confirmacion automatica)
 echo "y" | sudo ufw enable
 print_success "Firewall configurado y habilitado"
 
@@ -434,16 +429,16 @@ echo "$EMAIL" | sudo tee /home/$USERNAME/.email > /dev/null
 sudo chown $USERNAME:$USERNAME /home/$USERNAME/.email
 print_success "Email guardado"
 
-# --- 9. Crear archivo de información ---
-print_step "Creando archivo de información del servidor..."
+# --- 9. Crear archivo de informacion ---
+print_step "Creando archivo de informacion del servidor..."
 cat << EOF | sudo tee /home/$USERNAME/server_info.txt > /dev/null
 ============================================
-  INFORMACIÓN DEL SERVIDOR
+  INFORMACION DEL SERVIDOR
 ============================================
   Usuario: $USERNAME
   Email: $EMAIL
   Puerto SSH: $SSH_PORT
-  Fecha de configuración: $(date)
+  Fecha de configuracion: $(date)
 ============================================
 
 Puertos abiertos: ${PORTS_TO_OPEN[*]}
@@ -451,43 +446,43 @@ Paquetes instalados: ${SELECTED_PACKAGES[*]:-Ninguno}
 Swap: ${SWAP_SIZE:-No configurado} GB
 EOF
 sudo chown $USERNAME:$USERNAME /home/$USERNAME/server_info.txt
-print_success "Información guardada en /home/$USERNAME/server_info.txt"
+print_success "Informacion guardada en /home/$USERNAME/server_info.txt"
 
 # =============================================
-# FINALIZACIÓN
+# FINALIZACION
 # =============================================
-print_header "🎉 CONFIGURACIÓN COMPLETADA"
+print_header " CONFIGURACION COMPLETADA"
 
-echo -e "${GREEN}¡El servidor ha sido configurado exitosamente!${NC}"
+echo -e "${GREEN}El servidor ha sido configurado exitosamente!${NC}"
 echo ""
-echo -e "${BOLD}${YELLOW}📋 INFORMACIÓN IMPORTANTE:${NC}"
-echo -e "  👤 Usuario: ${GREEN}$USERNAME${NC}"
-echo -e "  🔐 Puerto SSH: ${GREEN}$SSH_PORT${NC}"
+echo -e "${BOLD}${YELLOW} INFORMACION IMPORTANTE:${NC}"
+echo -e "   Usuario: ${GREEN}$USERNAME${NC}"
+echo -e "   Puerto SSH: ${GREEN}$SSH_PORT${NC}"
 if [ "$DISABLE_PASSWORD_AUTH" = true ]; then
-    echo -e "  🔑 Login por contraseña: ${RED}Deshabilitado${NC}"
-    echo -e "  ⚠️  Asegúrate de tener tu llave SSH configurada"
+    echo -e "   Login por contrasena: ${RED}Deshabilitado${NC}"
+    echo -e "    Asegurate de tener tu llave SSH configurada"
 else
-    echo -e "  🔑 Login por contraseña: ${YELLOW}Habilitado${NC}"
+    echo -e "   Login por contrasena: ${YELLOW}Habilitado${NC}"
 fi
-echo -e "  📧 Email configurado: ${GREEN}$EMAIL${NC}"
+echo -e "   Email configurado: ${GREEN}$EMAIL${NC}"
 echo ""
 
-echo -e "${BOLD}${CYAN}📝 COMANDOS ÚTILES:${NC}"
+echo -e "${BOLD}${CYAN} COMANDOS UTILES:${NC}"
 echo "  Conectar al servidor desde otro equipo:"
 echo "    ssh -p $SSH_PORT $USERNAME@IP_DEL_SERVIDOR"
 echo ""
-echo "  Ver información del servidor:"
+echo "  Ver informacion del servidor:"
 echo "    cat /home/$USERNAME/server_info.txt"
 echo ""
 
-echo -e "${BOLD}${YELLOW}⚠️  RECOMENDACIONES DE SEGURIDAD:${NC}"
-echo "  1. Cambia tu contraseña regularmente: passwd"
-echo "  2. Mantén el sistema actualizado: sudo apt update && sudo apt upgrade"
+echo -e "${BOLD}${YELLOW}  RECOMENDACIONES DE SEGURIDAD:${NC}"
+echo "  1. Cambia tu contrasena regularmente: passwd"
+echo "  2. Manten el sistema actualizado: sudo apt update && sudo apt upgrade"
 echo "  3. Revisa los logs del sistema: sudo journalctl -xe"
-echo "  4. Si deshabilitaste login por contraseña, guarda tu llave privada en un lugar seguro"
+echo "  4. Si deshabilitaste login por contrasena, guarda tu llave privada en un lugar seguro"
 echo ""
 
-echo -e "${BOLD}${GREEN}¡Tu servidor está listo para usar! 🚀${NC}"
+echo -e "${BOLD}${GREEN}Tu servidor esta listo para usar! ${NC}"
 
 # =============================================
 # FIN DEL SCRIPT
